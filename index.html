@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprende adjetivos superlativos en inglés de forma interactiva">
+    <title>Superlatives Journey - Aprende Inglés</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Barra de navegación superior -->
+    <header class="header" role="banner">
+        <div class="container">
+            <h1 class="logo"><i class="bi bi-mortarboard-fill"></i> Superlatives</h1>
+            <div class="progress-indicator" role="status" aria-live="polite">
+                <div class="level-badge" id="currentLevelBadge"><i class="bi bi-star-fill"></i> Nivel 1</div>
+                <div class="score-display" id="scoreDisplay"><i class="bi bi-trophy-fill"></i> Puntos: 0</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de progreso visual -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+
+    <!-- Contenedor principal -->
+    <main class="main-container">
+        <!-- Pantalla de bienvenida -->
+        <section id="welcomeScreen" class="screen active">
+            <div class="content-card welcome-card">
+                <h2 class="title-xl">¡Bienvenido a tu viaje de aprendizaje!</h2>
+                <p class="subtitle">Domina los adjetivos superlativos en inglés a través de 3 niveles progresivos</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <i class="bi bi-book-half feature-icon"></i>
+                        <h3>Teoría Clara</h3>
+                        <p>Explicaciones paso a paso</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="bi bi-bullseye feature-icon"></i>
+                        <h3>Ejercicios Prácticos</h3>
+                        <p>10 ejercicios por nivel</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="bi bi-clipboard-check-fill feature-icon"></i>
+                        <h3>Evaluaciones</h3>
+                        <p>20 preguntas por nivel</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="bi bi-graph-up-arrow feature-icon"></i>
+                        <h3>Progreso</h3>
+                        <p>Sigue tu avance</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" onclick="app.startJourney()">
+                    <i class="bi bi-play-circle-fill"></i> Comenzar Aprendizaje
+                </button>
+            </div>
+        </section>
+
+        <!-- Nivel 1 - Teoría Básica -->
+        <section id="theory1" class="screen theory-screen">
+            <div class="content-card">
+                <div class="level-header">
+                    <span class="level-tag">Nivel 1</span>
+                    <h2 class="title-xl">Introducción a los Superlativos</h2>
+                </div>
+
+                <div class="theory-content">
+                    <div class="theory-block">
+                        <h3>¿Qué son los superlativos?</h3>
+                        <p>Los superlativos se usan para expresar que algo o alguien tiene la cualidad <strong class="highlight">en el grado máximo</strong> comparado con un grupo.</p>
+                        <div class="example-box">
+                            <p>Ejemplo: "Mount Everest is <span class="superlative">the highest</span> mountain in the world."</p>
+                        </div>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Regla 1: Adjetivos Cortos (1 sílaba)</h3>
+                        <p>Añade <strong class="highlight">-est</strong> al final del adjetivo y usa <strong class="highlight">"the"</strong> antes.</p>
+                        <div class="rule-box">
+                            <code>the + adjective + est</code>
+                        </div>
+                        <ul class="example-list">
+                            <li>tall → <span class="superlative">the tallest</span></li>
+                            <li>fast → <span class="superlative">the fastest</span></li>
+                            <li>old → <span class="superlative">the oldest</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Regla 2: Adjetivos que terminan en -e</h3>
+                        <p>Solo añade <strong class="highlight">-st</strong></p>
+                        <ul class="example-list">
+                            <li>large → <span class="superlative">the largest</span></li>
+                            <li>nice → <span class="superlative">the nicest</span></li>
+                            <li>safe → <span class="superlative">the safest</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Regla 3: Consonante + y</h3>
+                        <p>Cambia la <strong class="highlight">y</strong> por <strong class="highlight">i</strong> y añade <strong class="highlight">-est</strong></p>
+                        <ul class="example-list">
+                            <li>happy → <span class="superlative">the happiest</span></li>
+                            <li>easy → <span class="superlative">the easiest</span></li>
+                            <li>busy → <span class="superlative">the busiest</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Regla 4: Consonante-Vocal-Consonante (CVC)</h3>
+                        <p>Duplica la última consonante y añade <strong class="highlight">-est</strong></p>
+                        <ul class="example-list">
+                            <li>big → <span class="superlative">the biggest</span></li>
+                            <li>hot → <span class="superlative">the hottest</span></li>
+                            <li>thin → <span class="superlative">the thinnest</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Tip:</strong> Siempre usa "the" antes del superlativo: "the best", "the tallest", "the fastest"
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" onclick="app.goToExercises(1)">
+                    <i class="bi bi-pencil-square"></i> Comenzar Ejercicios Nivel 1
+                </button>
+            </div>
+        </section>
+
+        <!-- Ejercicios Nivel 1 -->
+        <section id="exercises1" class="screen exercise-screen">
+            <div class="content-card">
+                <div class="exercise-header">
+                    <h2 class="title-xl">Ejercicios - Nivel 1</h2>
+                    <div class="exercise-progress">
+                        <span id="exerciseCounter1">Pregunta 1 de 10</span>
+                        <span id="exerciseScore1">Correcto: 0/10</span>
+                    </div>
+                </div>
+
+                <div id="exerciseContainer1" class="exercise-container">
+                    <!-- Los ejercicios se generan dinámicamente con JavaScript -->
+                </div>
+
+                <div class="exercise-controls">
+                    <button class="btn btn-secondary" id="prevExerciseBtn1" onclick="app.prevExercise(1)" disabled>
+                        Anterior
+                    </button>
+                    <button class="btn btn-primary" id="nextExerciseBtn1" onclick="app.nextExercise(1)" disabled>
+                        Siguiente
+                    </button>
+                </div>
+
+                <button class="btn btn-accent btn-large" id="goToEval1" onclick="app.goToEvaluation(1)" style="display: none;">
+                    Ir a Evaluación Nivel 1
+                </button>
+            </div>
+        </section>
+
+        <!-- Evaluación Nivel 1 -->
+        <section id="evaluation1" class="screen evaluation-screen">
+            <div class="content-card">
+                <div class="evaluation-header">
+                    <h2 class="title-xl">Evaluación - Nivel 1</h2>
+                    <p class="subtitle">Responde 20 preguntas. Necesitas 10/20 para pasar al siguiente nivel.</p>
+                    <div class="eval-progress">
+                        <span id="evalCounter1">Pregunta 1 de 20</span>
+                        <span id="evalScore1">Puntos: 0/20</span>
+                    </div>
+                </div>
+
+                <div id="evaluationContainer1" class="evaluation-container">
+                    <!-- Las preguntas de evaluación se generan dinámicamente -->
+                </div>
+
+                <div class="evaluation-controls">
+                    <button class="btn btn-secondary" id="prevEvalBtn1" onclick="app.prevEvalQuestion(1)" disabled>
+                        Anterior
+                    </button>
+                    <button class="btn btn-primary" id="nextEvalBtn1" onclick="app.nextEvalQuestion(1)" disabled>
+                        Siguiente
+                    </button>
+                </div>
+
+                <button class="btn btn-accent btn-large" id="finishEval1" onclick="app.finishEvaluation(1)" style="display: none;">
+                    Finalizar Evaluación
+                </button>
+            </div>
+        </section>
+
+        <!-- Resultados Nivel 1 -->
+        <section id="results1" class="screen results-screen">
+            <div class="content-card results-card">
+                <!-- Contenido generado dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Nivel 2 - Teoría Intermedia -->
+        <section id="theory2" class="screen theory-screen">
+            <div class="content-card">
+                <div class="level-header">
+                    <span class="level-tag level-2">Nivel 2</span>
+                    <h2 class="title-xl">Superlativos con Adjetivos Largos</h2>
+                </div>
+
+                <div class="theory-content">
+                    <div class="theory-block">
+                        <h3>Regla Principal: Adjetivos de 3+ sílabas</h3>
+                        <p>Para adjetivos largos (3 o más sílabas), usa <strong class="highlight">the most</strong> antes del adjetivo.</p>
+                        <div class="rule-box">
+                            <code>the most + adjective</code>
+                        </div>
+                        <ul class="example-list">
+                            <li>beautiful → <span class="superlative">the most beautiful</span></li>
+                            <li>expensive → <span class="superlative">the most expensive</span></li>
+                            <li>interesting → <span class="superlative">the most interesting</span></li>
+                            <li>difficult → <span class="superlative">the most difficult</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Casos Especiales: Adjetivos de 2 sílabas</h3>
+                        <p>Algunos adjetivos de 2 sílabas pueden usar ambas formas:</p>
+                        <div class="comparison-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Adjetivo</th>
+                                        <th>Forma 1 (-est)</th>
+                                        <th>Forma 2 (most)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>clever</td>
+                                        <td>the cleverest</td>
+                                        <td>the most clever</td>
+                                    </tr>
+                                    <tr>
+                                        <td>simple</td>
+                                        <td>the simplest</td>
+                                        <td>the most simple</td>
+                                    </tr>
+                                    <tr>
+                                        <td>quiet</td>
+                                        <td>the quietest</td>
+                                        <td>the most quiet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Adjetivos de 2 sílabas terminados en -y, -ow, -er, -le</h3>
+                        <p>Estos generalmente usan <strong class="highlight">-est</strong>:</p>
+                        <ul class="example-list">
+                            <li>shallow → <span class="superlative">the shallowest</span></li>
+                            <li>narrow → <span class="superlative">the narrowest</span></li>
+                            <li>gentle → <span class="superlative">the gentlest</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Uso de preposiciones: IN vs OF</h3>
+                        <p><strong class="highlight">IN</strong> se usa para lugares/grupos grandes:</p>
+                        <ul class="example-list">
+                            <li>The tallest building <span class="superlative">in</span> the city</li>
+                            <li>The best restaurant <span class="superlative">in</span> Europe</li>
+                        </ul>
+                        <p><strong class="highlight">OF</strong> se usa para grupos específicos/pequeños:</p>
+                        <ul class="example-list">
+                            <li>The smartest student <span class="superlative">of</span> the class</li>
+                            <li>The youngest <span class="superlative">of</span> my siblings</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Tip:</strong> Si no estás seguro, usa "the most" para adjetivos de 2+ sílabas. Es más seguro y siempre es correcto.
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" onclick="app.goToExercises(2)">
+                    <i class="bi bi-pencil-square"></i> Comenzar Ejercicios Nivel 2
+                </button>
+            </div>
+        </section>
+
+        <!-- Ejercicios Nivel 2 -->
+        <section id="exercises2" class="screen exercise-screen">
+            <div class="content-card">
+                <div class="exercise-header">
+                    <h2 class="title-xl">Ejercicios - Nivel 2</h2>
+                    <div class="exercise-progress">
+                        <span id="exerciseCounter2">Pregunta 1 de 10</span>
+                        <span id="exerciseScore2">Correcto: 0/10</span>
+                    </div>
+                </div>
+
+                <div id="exerciseContainer2" class="exercise-container"></div>
+
+                <div class="exercise-controls">
+                    <button class="btn btn-secondary" id="prevExerciseBtn2" onclick="app.prevExercise(2)" disabled>Anterior</button>
+                    <button class="btn btn-primary" id="nextExerciseBtn2" onclick="app.nextExercise(2)" disabled>Siguiente</button>
+                </div>
+
+                <button class="btn btn-accent btn-large" id="goToEval2" onclick="app.goToEvaluation(2)" style="display: none;">
+                    Ir a Evaluación Nivel 2
+                </button>
+            </div>
+        </section>
+
+        <!-- Evaluación Nivel 2 -->
+        <section id="evaluation2" class="screen evaluation-screen">
+            <div class="content-card">
+                <div class="evaluation-header">
+                    <h2 class="title-xl">Evaluación - Nivel 2</h2>
+                    <p class="subtitle">Responde 20 preguntas. Necesitas 10/20 para pasar al siguiente nivel.</p>
+                    <div class="eval-progress">
+                        <span id="evalCounter2">Pregunta 1 de 20</span>
+                        <span id="evalScore2">Puntos: 0/20</span>
+                    </div>
+                </div>
+
+                <div id="evaluationContainer2" class="evaluation-container"></div>
+
+                <div class="evaluation-controls">
+                    <button class="btn btn-secondary" id="prevEvalBtn2" onclick="app.prevEvalQuestion(2)" disabled>Anterior</button>
+                    <button class="btn btn-primary" id="nextEvalBtn2" onclick="app.nextEvalQuestion(2)" disabled>Siguiente</button>
+                </div>
+
+                <button class="btn btn-accent btn-large" id="finishEval2" onclick="app.finishEvaluation(2)" style="display: none;">
+                    Finalizar Evaluación
+                </button>
+            </div>
+        </section>
+
+        <!-- Resultados Nivel 2 -->
+        <section id="results2" class="screen results-screen">
+            <div class="content-card results-card"></div>
+        </section>
+
+        <!-- Nivel 3 - Teoría Avanzada -->
+        <section id="theory3" class="screen theory-screen">
+            <div class="content-card">
+                <div class="level-header">
+                    <span class="level-tag level-3">Nivel 3</span>
+                    <h2 class="title-xl">Superlativos Irregulares y Avanzados</h2>
+                </div>
+
+                <div class="theory-content">
+                    <div class="theory-block">
+                        <h3>Superlativos Irregulares (¡Memoriza estos!)</h3>
+                        <div class="comparison-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Adjetivo</th>
+                                        <th>Comparativo</th>
+                                        <th>Superlativo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>good</td>
+                                        <td>better</td>
+                                        <td><span class="superlative">the best</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>bad</td>
+                                        <td>worse</td>
+                                        <td><span class="superlative">the worst</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>far</td>
+                                        <td>farther/further</td>
+                                        <td><span class="superlative">the farthest/furthest</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>little</td>
+                                        <td>less</td>
+                                        <td><span class="superlative">the least</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>much/many</td>
+                                        <td>more</td>
+                                        <td><span class="superlative">the most</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Modificadores para Enfatizar</h3>
+                        <p>Usa estas expresiones para dar más énfasis al superlativo:</p>
+                        <ul class="example-list">
+                            <li><strong>by far:</strong> This is <span class="superlative">by far the best</span> movie I've seen.</li>
+                            <li><strong>easily:</strong> She is <span class="superlative">easily the smartest</span> in the class.</li>
+                            <li><strong>one of the:</strong> Paris is <span class="superlative">one of the most beautiful</span> cities.</li>
+                            <li><strong>absolutely:</strong> This is <span class="superlative">absolutely the worst</span> day ever.</li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Estructuras Complejas</h3>
+                        <p><strong>Superlativo + that + present perfect:</strong></p>
+                        <div class="example-box">
+                            <p>This is <span class="superlative">the best pizza that I have ever eaten</span>.</p>
+                            <p>It was <span class="superlative">the worst experience that he has ever had</span>.</p>
+                        </div>
+                        
+                        <p><strong>Superlativo + to + infinitive:</strong></p>
+                        <div class="example-box">
+                            <p>She is <span class="superlative">the youngest person to win</span> the award.</p>
+                            <p>He was <span class="superlative">the first to arrive</span> at the party.</p>
+                        </div>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3>Errores Comunes (¡Evítalos!)</h3>
+                        <div class="error-examples">
+                            <div class="error-item">
+                                <span class="error-icon">❌</span>
+                                <div>
+                                    <p class="error-text">He is the most tall in the class.</p>
+                                    <p class="correct-text">✅ He is the tallest in the class.</p>
+                                    <p class="explanation">No uses "most" con adjetivos cortos.</p>
+                                </div>
+                            </div>
+                            <div class="error-item">
+                                <span class="error-icon">❌</span>
+                                <div>
+                                    <p class="error-text">She is most beautiful girl.</p>
+                                    <p class="correct-text">✅ She is the most beautiful girl.</p>
+                                    <p class="explanation">Siempre usa "the" con superlativos.</p>
+                                </div>
+                            </div>
+                            <div class="error-item">
+                                <span class="error-icon">❌</span>
+                                <div>
+                                    <p class="error-text">This is the goodest book.</p>
+                                    <p class="correct-text">✅ This is the best book.</p>
+                                    <p class="explanation">"Good" es irregular: best, no goodest.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Tip Avanzado:</strong> "One of the + superlativo" siempre va seguido de un sustantivo en PLURAL: "one of the best movies" (no "movie").
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" onclick="app.goToExercises(3)">
+                    <i class="bi bi-pencil-square"></i> Comenzar Ejercicios Nivel 3
+                </button>
+            </div>
+        </section>
+
+        <!-- Ejercicios Nivel 3 -->
+        <section id="exercises3" class="screen exercise-screen">
+            <div class="content-card">
+                <div class="exercise-header">
+                    <h2 class="title-xl">Ejercicios - Nivel 3</h2>
+                    <div class="exercise-progress">
+                        <span id="exerciseCounter3">Pregunta 1 de 10</span>
+                        <span id="exerciseScore3">Correcto: 0/10</span>
+                    </div>
+                </div>
+
+                <div id="exerciseContainer3" class="exercise-container"></div>
+
+                <div class="exercise-controls">
+                    <button class="btn btn-secondary" id="prevExerciseBtn3" onclick="app.prevExercise(3)" disabled>Anterior</button>
+                    <button class="btn btn-primary" id="nextExerciseBtn3" onclick="app.nextExercise(3)" disabled>Siguiente</button>
+                </div>
+
+                <button class="btn btn-accent btn-large" id="goToEval3" onclick="app.goToEvaluation(3)" style="display: none;">
+                    Ir a Evaluación Nivel 3
+                </button>
+            </div>
+        </section>
+
+        <!-- Evaluación Nivel 3 -->
+        <section id="evaluation3" class="screen evaluation-screen">
+            <div class="content-card">
+                <div class="evaluation-header">
+                    <h2 class="title-xl">Evaluación Final - Nivel 3</h2>
+                    <p class="subtitle">Responde 20 preguntas. Necesitas 10/20 para completar el curso.</p>
+                    <div class="eval-progress">
+                        <span id="evalCounter3">Pregunta 1 de 20</span>
+                        <span id="evalScore3">Puntos: 0/20</span>
+                    </div>
+                </div>
+
+                <div id="evaluationContainer3" class="evaluation-container"></div>
+
+                <div class="evaluation-controls">
+                    <button class="btn btn-secondary" id="prevEvalBtn3" onclick="app.prevEvalQuestion(3)" disabled>Anterior</button>
+                    <button class="btn btn-primary" id="nextEvalBtn3" onclick="app.nextEvalQuestion(3)" disabled>Siguiente</button>
+                </div>
+
+                <button class="btn btn-accent btn-large" id="finishEval3" onclick="app.finishEvaluation(3)" style="display: none;">
+                    Finalizar Evaluación
+                </button>
+            </div>
+        </section>
+
+        <!-- Resultados Nivel 3 -->
+        <section id="results3" class="screen results-screen">
+            <div class="content-card results-card"></div>
+        </section>
+
+        <!-- Pantalla de Felicitaciones Final -->
+        <section id="congratulations" class="screen congrats-screen">
+            <div class="content-card congrats-card">
+                <div class="congrats-animation">
+                    <i class="bi bi-trophy-fill trophy-icon"></i>
+                </div>
+                <h2 class="title-xl congrats-title">¡Felicitaciones!</h2>
+                <p class="subtitle">Has completado todos los niveles del curso de Superlativos</p>
+                
+                <div class="final-stats" id="finalStats">
+                    <!-- Estadísticas finales generadas dinámicamente -->
+                </div>
+
+                <div class="congrats-message">
+                    <p>Has dominado los adjetivos superlativos en inglés:</p>
+                    <ul class="achievement-list">
+                        <li><i class="bi bi-check-circle-fill"></i> Superlativos con adjetivos cortos</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Superlativos con adjetivos largos</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Casos especiales y reglas</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Superlativos irregulares</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Estructuras avanzadas</li>
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large" onclick="app.resetProgress()">
+                        <i class="bi bi-arrow-clockwise"></i> Reiniciar Curso
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="app.reviewMistakes()">
+                        <i class="bi bi-eye-fill"></i> Revisar Errores
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Aprende inglés con Cris</p>
+        </div>
+    </footer>
+
+    <!-- Script principal -->
+    <script src="app.js"></script>
+</body>
+</html>
